@@ -4,38 +4,36 @@ import type { SiteSettings } from "@/types/cms";
 
 export function Footer({ settings }: { settings: SiteSettings }) {
   return (
-    <footer className="bg-[var(--footer-bg)] text-[var(--footer-ink)]">
+    <footer className="bg-(--footer-bg) text-(--footer-ink)">
       <div className="shell py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.15fr_1.85fr] lg:gap-20">
           <div>
-            <span className="font-serif text-3xl font-bold">
+            <span className="font-serif text-3xl font-bold text-(--footer-header)">
               {settings.logoText}
             </span>
-            <p className="mt-4 max-w-sm text-sm leading-7 text-[var(--footer-muted)]">
+            <p className="mt-4 max-w-sm text-sm leading-7 text-(--footer-muted)">
               {settings.tagline}
             </p>
-            <div className="mt-8 space-y-3 text-sm text-[var(--footer-muted)]">
+            <div className="mt-8 space-y-3 text-sm text-(--footer-muted)">
               {settings.address ? (
                 <p className="flex gap-3">
-                  <MapPin className="mt-0.5 size-4 shrink-0 text-[var(--footer-accent)]" />
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-(--footer-accent)" />
                   {settings.address}
                 </p>
               ) : null}
               {settings.phone ? (
                 <a
                   className="flex gap-3 transition hover:text-white"
-                  href={`tel:${settings.phone.replace(/\s/g, "")}`}
-                >
-                  <Phone className="size-4 shrink-0 text-[var(--footer-accent)]" />
+                  href={`tel:${settings.phone.replace(/\s/g, "")}`}>
+                  <Phone className="size-4 shrink-0 text-(--footer-accent)" />
                   {settings.phone}
                 </a>
               ) : null}
               {settings.email ? (
                 <a
                   className="flex gap-3 transition hover:text-white"
-                  href={`mailto:${settings.email}`}
-                >
-                  <Mail className="size-4 shrink-0 text-[var(--footer-accent)]" />
+                  href={`mailto:${settings.email}`}>
+                  <Mail className="size-4 shrink-0 text-(--footer-accent)" />
                   {settings.email}
                 </a>
               ) : null}
@@ -44,7 +42,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {settings.footerGroups.map((group) => (
               <div key={group.title}>
-                <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-white">
+                <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-(--footer-header)">
                   {group.title}
                 </h2>
                 <ul className="mt-5 space-y-3">
@@ -52,8 +50,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-sm text-[var(--footer-muted)] transition hover:text-white"
-                      >
+                        className="text-sm text-(--footer-muted) transition hover:text-white">
                         {link.label}
                       </Link>
                     </li>
@@ -63,13 +60,12 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             ))}
           </div>
         </div>
-        <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-[var(--footer-muted)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-(--footer-header) sm:flex-row sm:items-center sm:justify-between">
           <p>{settings.copyright}</p>
           {settings.emergencyLabel && settings.emergencyPhone ? (
             <a
               href={`tel:${settings.emergencyPhone.replace(/\s/g, "")}`}
-              className="inline-flex items-center gap-1.5 font-semibold text-white transition hover:text-[var(--footer-accent)]"
-            >
+              className="inline-flex items-center gap-1.5 font-semibold text-white transition hover:text-(--footer-accent)">
               {settings.emergencyLabel}
               <ArrowUpRight className="size-3.5" />
             </a>

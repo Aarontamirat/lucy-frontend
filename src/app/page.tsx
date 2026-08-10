@@ -5,6 +5,7 @@ import {
   getFaqs,
   getHomePage,
   getNews,
+  getPartners,
   getProducts,
   getTestimonials,
 } from "@/lib/strapi";
@@ -18,25 +19,33 @@ import { TestimonialGrid } from "@/components/content/testimonial-grid";
 import { NewsGrid } from "@/components/content/news-grid";
 import { FaqList } from "@/components/content/faq-list";
 import { CtaBand } from "@/components/content/cta-band";
+import { AnimatedCounter } from "@/components/motion/animated-counter";
+import ClaimsContainer from "@/components/content/claims-container";
+import { PartnersMarquee } from "@/components/content/partners-marquee";
 
 export default async function Home() {
   console.log("Homepage is rendering");
 
-  const [home, products, testimonials, articles, faqs] = await Promise.all([
-    getHomePage(),
-    getProducts(),
-    getTestimonials(),
-    getNews(),
-    getFaqs(),
-  ]);
-  if (!home)
+  const [home, products, testimonials, articles, faqs, partners] =
+    await Promise.all([
+      getHomePage(),
+      getProducts(),
+      getTestimonials(),
+      getNews(),
+      getFaqs(),
+      getPartners(),
+    ]);
+
+  if (!home) {
     return (
-      <div className="shell py-24">
-        <p className="text-[var(--ink-muted)]">
+      <div className="shell py-32 text-center">
+        <p className="text-[var(--ink-muted)] font-medium tracking-wide">
           Website content is being prepared.
         </p>
       </div>
     );
+  }
+
   const heroImage = mediaUrl(home.hero.image);
   const faqSchema = faqs.length
     ? {
@@ -52,155 +61,182 @@ export default async function Home() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[var(--surface)]">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(circle_at_80%_10%,color-mix(in_srgb,var(--action)_12%,transparent),transparent_28rem)]"
-        />
-        <div className="shell relative grid min-h-[600px] items-center gap-12 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-24">
-          <Reveal>
-            <p className="eyebrow">{home.hero.eyebrow}</p>
-            <h1 className="mt-4 max-w-2xl font-serif text-5xl font-bold tracking-[-0.04em] text-[var(--ink)] sm:text-6xl lg:text-7xl">
-              {home.hero.title}
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-[var(--ink-muted)]">
-              {home.hero.description}
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href={home.hero.primaryCtaHref}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--action)] px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[var(--action-hover)]"
-              >
-                {home.hero.primaryCtaLabel}
-                <ArrowRight className="size-4" />
-              </Link>
-              {home.hero.secondaryCtaLabel && home.hero.secondaryCtaHref ? (
-                <Link
-                  href={home.hero.secondaryCtaHref}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] px-6 text-sm font-bold text-[var(--ink)] transition hover:bg-[var(--surface-muted)]"
-                >
-                  {home.hero.secondaryCtaLabel}
-                </Link>
-              ) : null}
-            </div>
-            {home.hero.trustNote ? (
-              <p className="mt-8 flex items-center gap-2 text-sm text-[var(--ink-muted)]">
-                <CheckCircle2 className="size-4 text-[var(--action)]" />
-                {home.hero.trustNote}
+      {/* Immersive Hero Section */}
+      <section className="relative min-h-[80vh] flex items-center overflow-hidden bg-(--ink) py-20 lg:py-32">
+        {/* Background Image / Placeholder */}
+        {heroImage ? (
+          <div className="absolute inset-0 w-full h-full z-0">
+            <Image
+              src={heroImage}
+              alt={home.hero.imageAlt || home.hero.title}
+              fill
+              priority
+              className="object-cover object-center transform scale-105 animate-fade-in transition-transform duration-1000"
+            />
+            {/* Cinematic Overlay Mask for text contrast */}
+            <div className="absolute lg:inset-0 lg:bg-linear-to-r lg:from-black/90 lg:via-black/60 lg:to-transparent lg:mix-blend-multiply" />
+            <div className="absolute lg:inset-0 lg:bg-linear-to-t lg:from-black/50 lg:via-transparent lg:to-black/30" />
+          </div>
+        ) : (
+          <div className="absolute inset-0 w-full h-full z-0 bg-[radial-gradient(circle_at_30%_30%,#1a365d,var(--ink))]">
+            <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
+          </div>
+        )}
+
+        {/* Hero Content Layer */}
+        <div className="shell relative z-10 w-full text-white">
+          <div className="max-w-3xl">
+            <Reveal>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                {home.hero.eyebrow}
+              </span>
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <h1 className="mt-6 font-serif text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl leading-[1.1]">
+                {home.hero.title}
+              </h1>
+            </Reveal>
+
+            <Reveal delay={0.2}>
+              <p className="mt-6 text-lg md:text-xl leading-relaxed text-white/80 max-w-2xl font-light">
+                {home.hero.description}
               </p>
+            </Reveal>
+
+            <Reveal delay={0.3}>
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+                <Link
+                  href={home.hero.primaryCtaHref}
+                  className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-[var(--action)] px-8 text-sm font-bold text-white transition-all shadow-lg shadow-[var(--action)]/20 hover:-translate-y-0.5 hover:bg-[var(--action-hover)]">
+                  {home.hero.primaryCtaLabel}
+                  <ArrowRight className="size-4" />
+                </Link>
+
+                {home.hero.secondaryCtaLabel && home.hero.secondaryCtaHref ? (
+                  <Link
+                    href={home.hero.secondaryCtaHref}
+                    className="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-8 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white/10 hover:border-white/50">
+                    {home.hero.secondaryCtaLabel}
+                  </Link>
+                ) : null}
+              </div>
+            </Reveal>
+
+            {home.hero.trustNote ? (
+              <Reveal delay={0.4}>
+                <p className="mt-8 flex items-center gap-2.5 text-sm font-medium text-white/70">
+                  <span className="flex size-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+                    <CheckCircle2 className="size-3.5" />
+                  </span>
+                  {home.hero.trustNote}
+                </p>
+              </Reveal>
             ) : null}
-          </Reveal>
-          <Reveal
-            delay={0.12}
-            className="relative mx-auto w-full max-w-xl lg:mx-0"
-          >
-            <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[linear-gradient(135deg,#dcecff,#f4f9ff_55%,#e5eef8)] p-6 shadow-[var(--card-shadow)] dark:bg-[linear-gradient(135deg,#102a47,#0b1d31_55%,#15395d)]">
-              {heroImage ? (
-                <Image
-                  src={heroImage}
-                  alt={home.hero.imageAlt || home.hero.title}
-                  fill
-                  priority
-                  className="object-cover"
-                />
-              ) : (
-                <>
-                  <div className="absolute -right-16 -top-14 size-72 rounded-full border-[38px] border-white/60 dark:border-white/5" />
-                  <div className="absolute bottom-8 left-8 grid size-48 place-items-center rounded-full border border-white/70 bg-white/55 backdrop-blur dark:border-white/10 dark:bg-white/5">
-                    <ShieldCheck
-                      className="size-20 text-[var(--action)]"
-                      strokeWidth={1.2}
-                    />
-                  </div>
-                  <div className="absolute right-7 top-8 size-28 rounded-2xl border border-white/80 bg-white/60 shadow-lg backdrop-blur dark:border-white/10 dark:bg-[#0e2239]/80" />
-                  <div className="absolute bottom-8 right-7 h-14 w-40 rounded-2xl bg-[var(--ink)]" />
-                </>
-              )}
-            </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
+      {/* Floating Statistics Track */}
       {home.statistics?.length ? (
-        <section className="border-y border-[var(--border)] bg-[var(--surface)]">
-          <div className="shell grid divide-y divide-[var(--border)] md:grid-cols-4 md:divide-x md:divide-y-0">
-            {home.statistics.map((stat) => (
-              <Reveal key={stat.label} className="py-7 text-center md:px-4">
-                <p className="font-serif text-3xl font-bold tracking-tight text-[var(--ink)]">
-                  {stat.value}
-                </p>
-                <p className="mt-1 text-sm font-bold text-[var(--ink)]">
+        <div className="relative z-20 -mt-12 md:-mt-16 shell">
+          <div className="grid grid-cols-2 gap-y-8 divide-y divide-[var(--border)]/60 bg-[var(--surface)] border border-[var(--border)] rounded-3xl p-6 shadow-2xl md:grid-cols-4 md:divide-x md:divide-y-0 md:p-8 backdrop-blur-md">
+            {home.statistics.map((stat, index) => (
+              <Reveal
+                key={stat.label}
+                delay={index * 0.05}
+                className="flex flex-col justify-center text-center px-4 first:pt-0 pt-6 md:pt-0">
+                <span className="font-serif text-4xl font-black tracking-tight text-[var(--ink)] lg:text-5xl">
+                  {/* Replaced raw text with AnimatedCounter */}
+                  <AnimatedCounter value={stat.value} />
+                </span>
+                <span className="mt-2 text-xs font-extrabold uppercase tracking-widest text-[var(--ink)]">
                   {stat.label}
-                </p>
+                </span>
                 {stat.detail ? (
-                  <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                  <span className="mt-1.5 text-xs text-[var(--ink-muted)] max-w-[180px] mx-auto font-medium">
                     {stat.detail}
-                  </p>
+                  </span>
                 ) : null}
               </Reveal>
             ))}
           </div>
-        </section>
+        </div>
       ) : null}
 
-      <section className="shell py-20 lg:py-28">
-        <SectionHeading content={home.productsHeading} />
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      {/* Smooth Scroll Partners Section */}
+      <PartnersMarquee partners={partners} />
+
+      {/* Featured Products */}
+      <section className="shell py-24 lg:py-32">
+        <div className="flex flex-col items-center text-center mb-12">
+          <SectionHeading content={home.productsHeading} />
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {products.slice(0, 4).map((product, index) => (
             <Reveal key={product.documentId} delay={index * 0.06}>
-              <ProductCard product={product} />
+              <div className="h-full transition-transform duration-300 hover:-translate-y-1">
+                <ProductCard product={product} />
+              </div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="bg-[var(--surface-muted)]">
-        <div className="shell py-20 lg:py-28">
-          <SectionHeading content={home.whyHeading} />
-          <div className="mt-10">
-            <FeatureGrid features={home.whyFeatures} />
+      {/* Premium Core Offerings / Why Choose Us */}
+      <section className="bg-gradient-to-b from-[var(--surface-muted)] to-[var(--surface)] border-y border-[var(--border)] py-24 lg:py-32">
+        <div className="shell">
+          <div className="mb-14">
+            <SectionHeading content={home.whyHeading} />
+          </div>
+          <FeatureGrid features={home.whyFeatures} />
+        </div>
+      </section>
+
+      {/* Premium Claims Journey Progression Track */}
+      <ClaimsContainer home={home} />
+
+      {/* Social Proof / Testimonials */}
+      <section className="shell py-24 lg:py-32">
+        <div className="mb-14 text-center md:text-left">
+          <SectionHeading content={home.testimonialsHeading} />
+        </div>
+        <TestimonialGrid testimonials={testimonials} />
+      </section>
+
+      {/* Insights & News */}
+      <section className="bg-[var(--surface-muted)] border-t border-[var(--border)] py-24 lg:py-32">
+        <div className="shell">
+          <div className="mb-14">
+            <SectionHeading content={home.newsHeading} />
+          </div>
+          <NewsGrid articles={articles} />
+        </div>
+      </section>
+
+      {/* Frequently Asked Questions */}
+      <section className="shell py-24 lg:py-32">
+        <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] items-start">
+          <div className="sticky top-24">
+            <SectionHeading content={home.faqHeading} />
+          </div>
+          <div className="bg-[var(--surface-muted)] p-6 md:p-8 rounded-3xl border border-[var(--border)]">
+            <FaqList faqs={faqs} />
           </div>
         </div>
       </section>
 
-      <section className="bg-[var(--ink)]">
-        <div className="shell py-20 lg:py-28">
-          <SectionHeading content={home.claimsHeading} inverse />
-          <div className="mt-10">
-            <ClaimsJourney steps={home.claimsSteps} />
-          </div>
+      {/* Dual CTA Conversion Section */}
+      <section className="shell flex flex-col gap-6 pb-24 lg:pb-32">
+        <div className="transform transition-all duration-300 hover:shadow-xl rounded-3xl overflow-hidden">
+          <CtaBand content={home.branchCta} />
+        </div>
+        <div className="transform transition-all duration-300 hover:shadow-xl rounded-3xl overflow-hidden">
+          <CtaBand content={home.finalCta} variant="dark" />
         </div>
       </section>
 
-      <section className="shell py-20 lg:py-28">
-        <SectionHeading content={home.testimonialsHeading} />
-        <div className="mt-10">
-          <TestimonialGrid testimonials={testimonials} />
-        </div>
-      </section>
-
-      <section className="bg-[var(--surface-muted)]">
-        <div className="shell py-20 lg:py-28">
-          <SectionHeading content={home.newsHeading} />
-          <div className="mt-10">
-            <NewsGrid articles={articles} />
-          </div>
-        </div>
-      </section>
-
-      <section className="shell py-20 lg:py-28">
-        <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
-          <SectionHeading content={home.faqHeading} />
-          <FaqList faqs={faqs} />
-        </div>
-      </section>
-
-      <section className="shell pb-5">
-        <CtaBand content={home.branchCta} />
-      </section>
-      <section className="shell py-5 pb-20 lg:pb-28">
-        <CtaBand content={home.finalCta} variant="dark" />
-      </section>
+      {/* Structured SEO Schema Data */}
       {faqSchema ? (
         <script
           type="application/ld+json"

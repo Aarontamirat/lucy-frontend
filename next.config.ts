@@ -17,7 +17,9 @@ const contentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   output: "standalone",
+
   images: {
+    dangerouslyAllowLocalIP: true, // Allows Next.js to fetch from localhost/private IPs
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {

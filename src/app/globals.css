@@ -1,28 +1,39 @@
 @import "tailwindcss";
 
 :root {
+  /* Brand Foundations (Light Mode) */
   --background: #f6f8fb;
   --surface: #ffffff;
   --surface-muted: #eef3f8;
-  --ink: #10233e;
-  --ink-muted: #5f6f85;
-  --action: #0758bc;
-  --action-hover: #064b9f;
-  --accent: #d29b2d;
-  --accent-soft: #ffd887;
+  --ink: #0b5f35;
+  --ink-muted: #374150;
+  --ink-nav: #181313;
+  --ink-nav-hover: #116b3e;
+  --ink-primary: #ffffff;
+
+  /* Lucy Insurance Identity Alignment */
+  --action: #0f4c9c; /* Official Lucy Corporate Blue */
+  --action-hover: #0b3a78; /* Deepened Blue for states */
+  --accent: #007a3d; /* Signature Lucy Brand Green */
+  --accent-soft: #e3f4e9; /* Tinted Green for pills/alerts */
+
+  /* System UI Elements */
   --border: #dce5ef;
   --border-strong: #b9c9da;
-  --focus-ring: #0b68d5;
-  --focus-ring-soft: rgb(11 104 213 / 0.16);
+  --focus-ring: #0f4c9c;
+  --focus-ring-soft: rgb(15 76 156 / 0.16);
   --header-bg: rgb(255 255 255 / 0.86);
   --header-border: rgb(220 229 239 / 0.8);
-  --footer-bg: #071a31;
+  --footer-bg: #042853;
+  --footer-header: #058042;
   --footer-ink: #ffffff;
   --footer-muted: #9fafc2;
-  --footer-accent: #ffd887;
-  --card-art-start: #eaf4ff;
-  --card-art-end: #d9e7f5;
-  --card-shadow: 0 18px 42px rgb(13 42 75 / 0.10);
+  --footer-accent: #e3f4e9;
+
+  /* Decorative & Semantics */
+  --card-art-start: #eaf2fc; /* Soft Blue brand tint */
+  --card-art-end: #e6f5ec; /* Soft Green brand tint */
+  --card-shadow: 0 18px 42px rgb(13 42 75 / 0.1);
   --menu-shadow: 0 18px 44px rgb(12 35 65 / 0.14);
   --success-soft: #e9f8ef;
   --success-border: #b6e4c6;
@@ -31,30 +42,42 @@
 }
 
 .dark {
-  --background: #081323;
+  /* Brand Foundations (Dark Mode) */
+  --background: #08121e;
   --surface: #0c1b2e;
-  --surface-muted: #10243b;
-  --ink: #edf4fc;
-  --ink-muted: #adc0d4;
-  --action: #55a3ff;
-  --action-hover: #7bb8ff;
-  --accent: #efbd55;
-  --accent-soft: #ffdb8d;
-  --border: #213954;
-  --border-strong: #3d5a79;
-  --focus-ring: #72b4ff;
-  --focus-ring-soft: rgb(114 180 255 / 0.18);
-  --header-bg: rgb(8 19 35 / 0.86);
-  --header-border: rgb(33 57 84 / 0.8);
-  --footer-bg: #050d18;
-  --footer-muted: #9eafc3;
-  --card-art-start: #102b49;
-  --card-art-end: #183b60;
-  --card-shadow: 0 18px 42px rgb(0 0 0 / 0.24);
-  --menu-shadow: 0 18px 44px rgb(0 0 0 / 0.35);
-  --success-soft: #103b25;
-  --success-border: #23653c;
-  --success-ink: #b9f0cb;
+  --surface-muted: #12253d;
+  --ink: #098044;
+  --ink-muted: #a3b8cc;
+  --ink-nav: #85b0d4;
+  --ink-nav-hover: #0b5f35;
+  --ink-primary: #0d110f;
+
+  /* Accessible Dark Mode Adjustments */
+  --action: #0f4c9c; /* Vibrant high-contrast Blue */
+  --action-hover: #0b3a78;
+  --accent: #10b981; /* Highly visible luminous Green */
+  --accent-soft: rgb(16 185 129 / 0.15);
+
+  /* System Dark UI Elements */
+  --border: #1e502b;
+  --border-strong: #357545;
+  --focus-ring: #52e289;
+  --focus-ring-soft: rgb(82 148 226 / 0.18);
+  --header-bg: rgb(8 18 30 / 0.86);
+  --header-border: rgb(30 53 80 / 0.8);
+  --footer-header: #0b5f35;
+  --footer-ink: #8fa0b5;
+  --footer-bg: #040a12;
+  --footer-muted: #8fa0b5;
+
+  /* Decorative & Semantics Dark */
+  --card-art-start: #0c2545; /* Deep Navy brand base */
+  --card-art-end: #08291b; /* Deep Forest brand base */
+  --card-shadow: 0 18px 42px rgb(0 0 0 / 0.3);
+  --menu-shadow: 0 18px 44px rgb(0 0 0 / 0.4);
+  --success-soft: #0d331d;
+  --success-border: #1b5230;
+  --success-ink: #a7f3d0;
   --danger: #ff8a82;
 }
 
@@ -63,23 +86,109 @@
   --font-mono: var(--font-geist-mono);
 }
 
-* { border-color: var(--border); }
-html { scroll-behavior: smooth; }
-body { min-height: 100vh; background: var(--background); color: var(--ink); font-family: Arial, Helvetica, sans-serif; transition: background-color 180ms ease, color 180ms ease; }
-::selection { background: color-mix(in srgb, var(--action) 24%, transparent); color: var(--ink); }
+* {
+  border-color: var(--border);
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+::selection {
+  background: color-mix(in srgb, var(--action) 20%, transparent);
+  color: var(--ink);
+}
 
-.shell { width: min(100% - 2rem, 1200px); margin-inline: auto; }
-.eyebrow { color: var(--action); font-size: 0.69rem; font-weight: 800; letter-spacing: 0.15em; line-height: 1.2; text-transform: uppercase; }
-.rich-text p + p { margin-top: 1rem; }
-.rich-text { color: var(--ink-muted); font-size: 1rem; line-height: 1.8; }
-.skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 100; transform: translateY(-200%); border-radius: 0.5rem; background: var(--ink); padding: 0.75rem 1rem; color: white; transition: transform 150ms ease; }
-.skip-link:focus { transform: translateY(0); outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.shell {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
+.eyebrow {
+  color: var(--action);
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.rich-text p + p {
+  margin-top: 1rem;
+}
+.rich-text {
+  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 0.5rem;
+  background: var(--ink);
+  padding: 0.75rem 1rem;
+  color: white;
+  transition: transform 150ms ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
 
-@keyframes accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
-@keyframes accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
-.animate-accordion-down { animation: accordion-down 0.2s ease-out; }
-.animate-accordion-up { animation: accordion-up 0.2s ease-out; }
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+.animate-accordion-down {
+  animation: accordion-down 0.2s ease-out;
+}
+.animate-accordion-up {
+  animation: accordion-up 0.2s ease-out;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Partners Marquee */
+/* Add to app/globals.css */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
 }
