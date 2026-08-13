@@ -32,8 +32,9 @@ export default async function ProductsPage() {
               src={bgImage}
               alt={page.title}
               fill
-              priority
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-cover object-center transform scale-102 transition-transform duration-1000"
+              loading="eager"
             />
             {/* Cinematic Overlay Mask for premium legibility */}
             <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent mix-blend-multiply" />

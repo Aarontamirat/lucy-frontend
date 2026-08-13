@@ -85,7 +85,7 @@ export default async function RootLayout({
       lang="en"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable}`}
-    >
+      data-scroll-behavior="smooth">
       <body>
         <Providers>
           <a href="#main-content" className="skip-link">

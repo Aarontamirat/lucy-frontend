@@ -43,10 +43,11 @@ export function Header({ settings }: { settings: SiteSettings }) {
           {logo ? (
             <Image
               src={logo}
-              alt=""
-              width={400}
-              height={400}
-              className="h-10 md:h-16 sm:h-14 w-auto"
+              alt="Company Logo"
+              width={140}
+              height={10} // Acts as aspect-ratio fallback for Next.js layout reservation
+              style={{ height: "auto" }}
+              priority
             />
           ) : (
             <span

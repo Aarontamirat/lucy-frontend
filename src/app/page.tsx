@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import {
   getFaqs,
   getHomePage,
@@ -9,12 +8,11 @@ import {
   getProducts,
   getTestimonials,
 } from "@/lib/strapi";
-import { mediaUrl } from "@/lib/media";
+import { mediaUrls } from "@/lib/media";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/content/section-heading";
 import { ProductCard } from "@/components/content/product-card";
 import { FeatureGrid } from "@/components/content/feature-grid";
-import { ClaimsJourney } from "@/components/content/claims-journey";
 import { TestimonialGrid } from "@/components/content/testimonial-grid";
 import { NewsGrid } from "@/components/content/news-grid";
 import { FaqList } from "@/components/content/faq-list";
@@ -22,6 +20,7 @@ import { CtaBand } from "@/components/content/cta-band";
 import { AnimatedCounter } from "@/components/motion/animated-counter";
 import ClaimsContainer from "@/components/content/claims-container";
 import { PartnersMarquee } from "@/components/content/partners-marquee";
+import { HeroCarousel } from "@/components/content/hero-carousel";
 
 export default async function Home() {
   console.log("Homepage is rendering");
@@ -46,7 +45,9 @@ export default async function Home() {
     );
   }
 
-  const heroImage = mediaUrl(home.hero.image);
+  // Extract array of images from Strapi hero component
+  const heroImages = mediaUrls(home.hero.image);
+
   const faqSchema = faqs.length
     ? {
         "@context": "https://schema.org",
@@ -63,20 +64,12 @@ export default async function Home() {
     <>
       {/* Immersive Hero Section */}
       <section className="relative min-h-[80vh] flex items-center overflow-hidden bg-(--ink) py-20 lg:py-32">
-        {/* Background Image / Placeholder */}
-        {heroImage ? (
-          <div className="absolute inset-0 w-full h-full z-0">
-            <Image
-              src={heroImage}
-              alt={home.hero.imageAlt || home.hero.title}
-              fill
-              priority
-              className="object-cover object-center transform scale-105 animate-fade-in transition-transform duration-1000"
-            />
-            {/* Cinematic Overlay Mask for text contrast */}
-            <div className="absolute lg:inset-0 lg:bg-linear-to-r lg:from-black/90 lg:via-black/60 lg:to-transparent lg:mix-blend-multiply" />
-            <div className="absolute lg:inset-0 lg:bg-linear-to-t lg:from-black/50 lg:via-transparent lg:to-black/30" />
-          </div>
+        {/* Background Image Carousel or Gradient Fallback */}
+        {heroImages.length > 0 ? (
+          <HeroCarousel
+            images={heroImages}
+            alt={home.hero.imageAlt || home.hero.title}
+          />
         ) : (
           <div className="absolute inset-0 w-full h-full z-0 bg-[radial-gradient(circle_at_30%_30%,#1a365d,var(--ink))]">
             <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
@@ -147,7 +140,6 @@ export default async function Home() {
                 delay={index * 0.05}
                 className="flex flex-col justify-center text-center px-4 first:pt-0 pt-6 md:pt-0">
                 <span className="font-serif text-4xl font-black tracking-tight text-[var(--ink)] lg:text-5xl">
-                  {/* Replaced raw text with AnimatedCounter */}
                   <AnimatedCounter value={stat.value} />
                 </span>
                 <span className="mt-2 text-xs font-extrabold uppercase tracking-widest text-[var(--ink)]">
