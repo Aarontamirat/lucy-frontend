@@ -24,7 +24,7 @@ export default async function ProductsPage() {
   return (
     <>
       {/* Immersive Inner Page Hero Section */}
-      <section className="relative min-h-[40vh] flex items-center overflow-hidden bg-[var(--ink)] py-20 lg:py-28">
+      <section className="relative min-h-[40vh] flex items-center overflow-hidden bg-(--ink) py-20 lg:py-28">
         {/* Background Image / Placeholder */}
         {bgImage ? (
           <div className="absolute inset-0 w-full h-full z-0">
@@ -37,12 +37,12 @@ export default async function ProductsPage() {
               loading="eager"
             />
             {/* Cinematic Overlay Mask for premium legibility */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent mix-blend-multiply" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
+            <div className="absolute inset-0 bg-linear-to-r from-black/85 via-black/50 to-transparent mix-blend-multiply" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-black/20" />
           </div>
         ) : (
           <div className="absolute inset-0 w-full h-full z-0 bg-[radial-gradient(circle_at_30%_30%,#1a365d,var(--ink))]">
-            <div className="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
+            <div className="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-size-[24px_24px]" />
           </div>
         )}
 

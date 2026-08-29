@@ -14,7 +14,13 @@ export type Seo = {
   noIndex?: boolean;
 };
 
-export type LinkItem = { label: string; href: string; external?: boolean };
+// export type LinkItem = { label: string; href: string; external?: boolean };
+export type LinkItem = {
+  label: string;
+  href: string;
+  external?: boolean;
+  icon?: string;
+};
 export type NavigationMenu = LinkItem & { items?: LinkItem[] };
 export type FooterGroup = { title: string; links: LinkItem[] };
 export type SectionHeading = {

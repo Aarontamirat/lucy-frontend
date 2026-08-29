@@ -102,7 +102,7 @@ body {
     color 180ms ease;
 }
 ::selection {
-  background: color-mix(in srgb, var(--action) 20%, transparent);
+  background: color-mix(in srgb, var(--action) 10%, transparent);
   color: var(--ink);
 }
 
@@ -179,7 +179,6 @@ body {
 }
 
 /* Partners Marquee */
-/* Add to app/globals.css */
 @keyframes marquee {
   0% {
     transform: translateX(0%);

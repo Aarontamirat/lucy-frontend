@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import type { SiteSettings } from "@/types/cms";
+import { SocialLinks } from "./social-links";
 
 export function Footer({ settings }: { settings: SiteSettings }) {
   return (
@@ -38,7 +39,17 @@ export function Footer({ settings }: { settings: SiteSettings }) {
                 </a>
               ) : null}
             </div>
+            {/* Social Icons Section */}
+            {settings.socialLinks && settings.socialLinks.length > 0 && (
+              <div className="mt-8">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                  Follow Us
+                </p>
+                <SocialLinks links={settings.socialLinks} />
+              </div>
+            )}
           </div>
+
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {settings.footerGroups.map((group) => (
               <div key={group.title}>

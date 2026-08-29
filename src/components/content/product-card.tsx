@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { Product } from "@/types/cms";
 import { mediaUrl } from "@/lib/media";
 import { ContentIcon } from "@/components/icons/content-icon";
+import { DynamicIcon } from "../site/dynamic-icon";
 
 export function ProductCard({ product }: { product: Product }) {
   const image = mediaUrl(product.image);
@@ -20,7 +21,11 @@ export function ProductCard({ product }: { product: Product }) {
       ) : (
         <div className="mb-6 flex aspect-[16/9] items-end rounded-xl bg-[linear-gradient(135deg,var(--card-art-start),var(--card-art-end))] p-5">
           <span className="flex size-11 items-center justify-center rounded-xl bg-white/90 text-[var(--action)] shadow-sm">
-            <ContentIcon name={product.icon} className="size-5" />
+            <DynamicIcon
+              name={product.icon}
+              custom="LuShieldCheck"
+              className="size-5"
+            />
           </span>
         </div>
       )}

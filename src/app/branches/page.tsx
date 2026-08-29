@@ -6,6 +6,8 @@ import { mediaUrl } from "@/lib/media";
 import { Reveal } from "@/components/motion/reveal";
 import { BranchLocator } from "@/components/branches/branch-locator";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getContentPage("branches");
   return page ? pageMetadata(page.seo, page.title, page.summary) : {};
@@ -24,7 +26,7 @@ export default async function BranchesPage() {
   return (
     <>
       {/* Immersive Inner Page Hero Section */}
-      <section className="relative min-h-[40vh] flex items-center overflow-hidden bg-[var(--ink)] py-20 lg:py-28">
+      <section className="relative min-h-[40vh] flex items-center overflow-hidden bg-(--ink) py-20 lg:py-28">
         {/* Background Image / Premium Fallback Background */}
         {bgImage ? (
           <div className="absolute inset-0 w-full h-full z-0">
@@ -36,12 +38,12 @@ export default async function BranchesPage() {
               className="object-cover object-center transform scale-102 transition-transform duration-1000"
             />
             {/* Cinematic Overlay Mask for absolute legibility and typography contrast */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent mix-blend-multiply" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
+            <div className="absolute inset-0 bg-linear-to-r from-black/85 via-black/50 to-transparent mix-blend-multiply" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-black/20" />
           </div>
         ) : (
           <div className="absolute inset-0 w-full h-full z-0 bg-[radial-gradient(circle_at_30%_30%,#1a365d,var(--ink))]">
-            <div className="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
+            <div className="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-size-[24px_24px]" />
           </div>
         )}
 
@@ -75,14 +77,14 @@ export default async function BranchesPage() {
       <section className="shell py-24 lg:py-32">
         <Reveal>
           <div className="mb-12">
-            <h2 className="font-serif text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+            <h2 className="font-serif text-3xl font-bold tracking-tight text-(--ink) sm:text-4xl">
               Our Network & Branches
             </h2>
-            <p className="mt-2 text-sm text-[var(--ink-muted)]">
+            <p className="mt-2 text-sm text-(--ink-muted)">
               Locate your nearest service branch office and operating hours down
               below.
             </p>
-            <div className="mt-4 h-1 w-12 rounded-full bg-[var(--action)]" />
+            <div className="mt-4 h-1 w-12 rounded-full bg-(--action)" />
           </div>
         </Reveal>
 

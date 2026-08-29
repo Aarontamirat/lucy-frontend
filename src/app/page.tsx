@@ -22,8 +22,12 @@ import ClaimsContainer from "@/components/content/claims-container";
 import { PartnersMarquee } from "@/components/content/partners-marquee";
 import { HeroCarousel } from "@/components/content/hero-carousel";
 
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   console.log("Homepage is rendering");
+
+  // await new Promise((resolve) => setTimeout(resolve, 4000));
 
   const [home, products, testimonials, articles, faqs, partners] =
     await Promise.all([
@@ -38,7 +42,7 @@ export default async function Home() {
   if (!home) {
     return (
       <div className="shell py-32 text-center">
-        <p className="text-[var(--ink-muted)] font-medium tracking-wide">
+        <p className="text-(--ink-muted) font-medium tracking-wide">
           Website content is being prepared.
         </p>
       </div>
@@ -63,7 +67,7 @@ export default async function Home() {
   return (
     <>
       {/* Immersive Hero Section */}
-      <section className="relative min-h-[80vh] flex items-center overflow-hidden bg-(--ink) py-20 lg:py-32">
+      <section className="relative min-h-[80vh] font-sans flex items-center overflow-hidden bg-(--ink) py-20 lg:py-32 xl:py-40">
         {/* Background Image Carousel or Gradient Fallback */}
         {heroImages.length > 0 ? (
           <HeroCarousel
@@ -72,7 +76,7 @@ export default async function Home() {
           />
         ) : (
           <div className="absolute inset-0 w-full h-full z-0 bg-[radial-gradient(circle_at_30%_30%,#1a365d,var(--ink))]">
-            <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
+            <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-size-[24px_24px]" />
           </div>
         )}
 
@@ -86,13 +90,13 @@ export default async function Home() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <h1 className="mt-6 font-serif text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl leading-[1.1]">
+              <h1 className="mt-6 font-sans text-5xl font-extrabold tracking-normal text-white sm:text-5xl lg:text-6xl leading-[1.1]">
                 {home.hero.title}
               </h1>
             </Reveal>
 
             <Reveal delay={0.2}>
-              <p className="mt-6 text-lg md:text-xl leading-relaxed text-white/80 max-w-2xl font-light">
+              <p className="mt-6 text-lg md:text-xl leading-relaxed text-white/80 max-w-2xl font-medium">
                 {home.hero.description}
               </p>
             </Reveal>
@@ -101,7 +105,7 @@ export default async function Home() {
               <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
                 <Link
                   href={home.hero.primaryCtaHref}
-                  className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-[var(--action)] px-8 text-sm font-bold text-white transition-all shadow-lg shadow-[var(--action)]/20 hover:-translate-y-0.5 hover:bg-[var(--action-hover)]">
+                  className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-(--action) px-8 text-sm font-bold text-white transition-all shadow-lg shadow-(--action)/20 hover:-translate-y-0.5 hover:bg-(--action-hover)">
                   {home.hero.primaryCtaLabel}
                   <ArrowRight className="size-4" />
                 </Link>
@@ -133,20 +137,20 @@ export default async function Home() {
       {/* Floating Statistics Track */}
       {home.statistics?.length ? (
         <div className="relative z-20 -mt-12 md:-mt-16 shell">
-          <div className="grid grid-cols-2 gap-y-8 divide-y divide-[var(--border)]/60 bg-[var(--surface)] border border-[var(--border)] rounded-3xl p-6 shadow-2xl md:grid-cols-4 md:divide-x md:divide-y-0 md:p-8 backdrop-blur-md">
+          <div className="grid grid-cols-2 gap-y-8 divide-y divide-(--border)/60 bg-(--surface) border border-(--border) rounded-3xl p-6 shadow-2xl md:grid-cols-4 md:divide-x md:divide-y-0 md:p-8 backdrop-blur-md">
             {home.statistics.map((stat, index) => (
               <Reveal
                 key={stat.label}
                 delay={index * 0.05}
                 className="flex flex-col justify-center text-center px-4 first:pt-0 pt-6 md:pt-0">
-                <span className="font-serif text-4xl font-black tracking-tight text-[var(--ink)] lg:text-5xl">
+                <span className="font-sans text-4xl font-black tracking-tight text-(--ink) lg:text-5xl">
                   <AnimatedCounter value={stat.value} />
                 </span>
-                <span className="mt-2 text-xs font-extrabold uppercase tracking-widest text-[var(--ink)]">
+                <span className="mt-2 text-xs font-extrabold uppercase tracking-widest text-(--ink)">
                   {stat.label}
                 </span>
                 {stat.detail ? (
-                  <span className="mt-1.5 text-xs text-[var(--ink-muted)] max-w-[180px] mx-auto font-medium">
+                  <span className="mt-1.5 text-xs text-(--ink-muted) max-w-45 mx-auto font-medium">
                     {stat.detail}
                   </span>
                 ) : null}
@@ -176,7 +180,7 @@ export default async function Home() {
       </section>
 
       {/* Premium Core Offerings / Why Choose Us */}
-      <section className="bg-gradient-to-b from-[var(--surface-muted)] to-[var(--surface)] border-y border-[var(--border)] py-24 lg:py-32">
+      <section className="bg-linear-to-b from-(--surface-muted) to-(--surface) border-y border-(--border) py-24 lg:py-32">
         <div className="shell">
           <div className="mb-14">
             <SectionHeading content={home.whyHeading} />
@@ -197,7 +201,7 @@ export default async function Home() {
       </section>
 
       {/* Insights & News */}
-      <section className="bg-[var(--surface-muted)] border-t border-[var(--border)] py-24 lg:py-32">
+      <section className="bg-(--surface-muted) border-t border-(--border) py-24 lg:py-32">
         <div className="shell">
           <div className="mb-14">
             <SectionHeading content={home.newsHeading} />
@@ -212,7 +216,7 @@ export default async function Home() {
           <div className="sticky top-24">
             <SectionHeading content={home.faqHeading} />
           </div>
-          <div className="bg-[var(--surface-muted)] p-6 md:p-8 rounded-3xl border border-[var(--border)]">
+          <div className="bg-(--surface-muted) p-6 md:p-8 rounded-3xl border border-(--border)">
             <FaqList faqs={faqs} />
           </div>
         </div>

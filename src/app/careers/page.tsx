@@ -26,7 +26,7 @@ export default async function CareersPage() {
   return (
     <>
       {/* Immersive Careers Hero Section */}
-      <section className="relative min-h-[45vh] flex items-center overflow-hidden bg-[var(--ink)] py-20 lg:py-28">
+      <section className="relative min-h-[45vh] flex items-center overflow-hidden bg-(--ink) py-20 lg:py-28">
         {/* Background Image / Premium Fallback Background */}
         {bgImage ? (
           <div className="absolute inset-0 w-full h-full z-0">
@@ -38,12 +38,12 @@ export default async function CareersPage() {
               className="object-cover object-center transform scale-102 transition-transform duration-1000"
             />
             {/* Cinematic Overlay Mask for text distinction */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent mix-blend-multiply" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
+            <div className="absolute inset-0 bg-linear-to-r from-black/85 via-black/50 to-transparent mix-blend-multiply" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-black/20" />
           </div>
         ) : (
           <div className="absolute inset-0 w-full h-full z-0 bg-[radial-gradient(circle_at_30%_30%,#1a365d,var(--ink))]">
-            <div className="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
+            <div className="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-size-[24px_24px]" />
           </div>
         )}
 
@@ -84,10 +84,10 @@ export default async function CareersPage() {
       {form ? (
         <section
           id="apply"
-          className="bg-gradient-to-b from-[var(--surface-muted)] to-[var(--surface)] border-t border-[var(--border)] py-24 lg:py-32">
+          className="bg-linear-to-b from-(--surface-muted) to-(--surface) border-t border-(--border) py-24 lg:py-32">
           <div className="shell max-w-4xl">
             <Reveal delay={0.1}>
-              <div className="bg-[var(--surface)] p-8 md:p-12 rounded-3xl border border-[var(--border)] shadow-xl">
+              <div className="bg-(--surface) p-8 md:p-12 rounded-3xl border border-(--border) shadow-xl">
                 <CmsForm form={form} />
               </div>
             </Reveal>

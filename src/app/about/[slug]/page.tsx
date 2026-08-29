@@ -24,8 +24,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LeadershipSlugPage({ params }: Props) {
   const { slug } = await params;
 
-  // Security guard: only allow executive-management or board-directors
-  if (slug !== "executive-management" && slug !== "board-directors") {
+  // Security guard: only allow executive-management or board-directors or organizational-structure
+  if (
+    slug !== "executive-management" &&
+    slug !== "board-directors" &&
+    slug !== "organizational-structure"
+  ) {
     console.warn(`⚠️ Blocked unknown slug: ${slug}`);
     notFound();
   }
@@ -58,9 +62,9 @@ export default async function LeadershipSlugPage({ params }: Props) {
   return (
     <>
       {/* Immersive Hero Section */}
-      <section className="relative min-h-[40vh] flex items-center overflow-hidden bg-[var(--ink)] py-20 lg:py-28">
+      <section className="relative min-h-[40vh] flex items-center overflow-hidden bg-(--ink) py-20 lg:py-28">
         <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_30%_30%,#1a365d,var(--ink))]">
-          <div className="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
+          <div className="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-size-[24px_24px]" />
         </div>
 
         <div className="shell relative z-10 w-full text-white">
@@ -103,7 +107,7 @@ export default async function LeadershipSlugPage({ params }: Props) {
       <section className="shell py-16 lg:py-24 space-y-12">
         {page.description && (
           <Reveal>
-            <div className="prose prose-neutral dark:prose-invert max-w-3xl text-[var(--ink)] leading-relaxed">
+            <div className="prose prose-neutral dark:prose-invert max-w-3xl text-(--ink) leading-relaxed">
               <RichText value={page.description} />
             </div>
           </Reveal>
@@ -111,7 +115,7 @@ export default async function LeadershipSlugPage({ params }: Props) {
 
         {teamImageUrl ? (
           <Reveal delay={0.2}>
-            <div className="relative w-full overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface-muted)] shadow-xl">
+            <div className="relative w-full overflow-hidden rounded-3xl border border-(--border) bg-(--surface-muted) shadow-xl">
               <Image
                 src={teamImageUrl}
                 alt={`${page.title} - Lucy Insurance`}

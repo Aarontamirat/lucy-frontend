@@ -26,7 +26,7 @@ export function PartnersMarquee({
   );
 
   return (
-    <section className="grid gap-5 mt-28 py-16 bg-(--surface) overflow-hidden">
+    <section className="grid gap-2 sm:gap-4 lg:gap-5 mt-28 py-16 bg-(--surface) overflow-hidden">
       {/* Section Header Title */}
       {title ? (
         <div className="shell mb-10 text-center">
@@ -43,15 +43,15 @@ export function PartnersMarquee({
         onMouseLeave={() => setIsPaused(false)}>
         {/* Animated Track - Direct inline style overrides animation-play-state reliably */}
         <div
-          className="flex w-max animate-marquee gap-6 sm:gap-8 items-center"
+          className="flex w-max animate-marquee gap-0 sm:gap-6 md:gap-8 items-center"
           style={{ animationPlayState: isPaused ? "paused" : "running" }}>
           {marqueeItems.map((partner, idx) => {
             const logoUrl = partner.logo ? mediaUrl(partner.logo) : null;
 
             const cardContent = (
-              <div className="group/card flex flex-col items-center justify-center p-4 sm:p-5 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-black/5 shrink-0 min-w-37.5 sm:min-w-45">
+              <div className="group/card  flex flex-col items-center justify-center py-4 sm:py-5 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-black/5 shrink-0 min-w-37.5 sm:min-w-45">
                 {/* Partner Logo */}
-                <div className="relative h-10 w-28 sm:w-36 flex items-center justify-center filter grayscale-35 opacity-85 transition-all duration-300 group-hover/card:grayscale-0 group-hover/card:opacity-100 group-hover/card:scale-105">
+                <div className="relative h-7 w-18 sm:w-36 flex items-center justify-center filter grayscale-80 opacity-85 transition-all duration-300 group-hover/card:grayscale-0 group-hover/card:opacity-100 group-hover/card:scale-105">
                   {logoUrl ? (
                     <Image
                       src={logoUrl}
@@ -68,7 +68,7 @@ export function PartnersMarquee({
                 </div>
 
                 {/* Partner Name */}
-                <span className="mt-3 text-[11px] sm:text-xs font-semibold tracking-wide text-[var(--ink-muted)] transition-colors duration-300 group-hover/card:text-[var(--ink)] text-center line-clamp-1">
+                <span className="hidden sm:block mt-3 text-[11px] sm:text-xs font-semibold tracking-wide text-[var(--ink-muted)] transition-colors duration-300 group-hover/card:text-[var(--ink)] text-center line-clamp-1">
                   {partner.name}
                 </span>
               </div>

@@ -31,7 +31,7 @@ export default async function FaqPage() {
   return (
     <>
       {/* Immersive Inner Page Hero Section */}
-      <section className="relative min-h-[40vh] flex items-center overflow-hidden bg-[var(--ink)] py-20 lg:py-28">
+      <section className="relative min-h-[40vh] flex items-center overflow-hidden bg-(--ink) py-20 lg:py-28">
         {/* Background Image / Premium Fallback Background */}
         {bgImage ? (
           <div className="absolute inset-0 w-full h-full z-0">
@@ -43,12 +43,12 @@ export default async function FaqPage() {
               className="object-cover object-center transform scale-102 transition-transform duration-1000"
             />
             {/* Cinematic Overlay Mask for absolute contrast */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent mix-blend-multiply" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
+            <div className="absolute inset-0 bg-linear-to-r from-black/85 via-black/50 to-transparent mix-blend-multiply" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-black/20" />
           </div>
         ) : (
           <div className="absolute inset-0 w-full h-full z-0 bg-[radial-gradient(circle_at_30%_30%,#1a365d,var(--ink))]">
-            <div className="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
+            <div className="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-size-[24px_24px]" />
           </div>
         )}
 
@@ -81,11 +81,11 @@ export default async function FaqPage() {
       {/* Modernized FAQ Accordion Workspace */}
       <section className="shell max-w-4xl py-24 lg:py-32">
         <Reveal>
-          <div className="mb-12 border-b border-[var(--border)] pb-6">
-            <h2 className="text-xl font-bold tracking-tight text-[var(--ink)] sm:text-2xl">
+          <div className="mb-12 border-b border-(--border) pb-6">
+            <h2 className="text-xl font-bold tracking-tight text-(--ink) sm:text-2xl">
               Frequently Asked Questions
             </h2>
-            <p className="text-xs md:text-sm text-[var(--ink-muted)] mt-1">
+            <p className="text-xs md:text-sm text-(--ink-muted) mt-1">
               Find quick answers to common questions about our insurance
               policies, claims processing, and membership services.
             </p>
@@ -93,7 +93,7 @@ export default async function FaqPage() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="bg-[var(--surface)] border border-[var(--border)] rounded-3xl p-2 md:p-6 shadow-sm">
+          <div className="bg-(--surface) border border-(--border) rounded-3xl p-2 md:p-6 shadow-sm">
             <FaqList faqs={faqs} />
           </div>
         </Reveal>

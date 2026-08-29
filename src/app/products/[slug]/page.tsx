@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { mediaUrl } from "@/lib/media";
 import { Reveal } from "@/components/motion/reveal";
 import { RichText } from "@/components/content/rich-text";
+import { DynamicIcon } from "@/components/site/dynamic-icon";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,6 +33,7 @@ export default async function ProductPage({ params }: Props) {
     "@type": "Service",
     name: product.name,
     description: product.shortDescription,
+    icon: product.icon,
     provider: { "@type": "InsuranceAgency", name: "Lucy Insurance S.C." },
     areaServed: { "@type": "Country", name: "Ethiopia" },
   };
@@ -39,7 +41,7 @@ export default async function ProductPage({ params }: Props) {
   return (
     <>
       {/* Immersive Product Page Hero Section */}
-      <section className="relative min-h-[45vh] flex items-center overflow-hidden bg-[var(--ink)] py-20 lg:py-28">
+      <section className="relative min-h-[45vh] flex items-center overflow-hidden bg-(--ink) py-20 lg:py-28">
         {/* Background Image / Premium Fallback Background */}
         {bgImage ? (
           <div className="absolute inset-0 w-full h-full z-0">
@@ -51,12 +53,12 @@ export default async function ProductPage({ params }: Props) {
               className="object-cover object-center transform scale-102 transition-transform duration-1000"
             />
             {/* Cinematic Overlay Mask layers for guaranteed text contrast */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent mix-blend-multiply" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
+            <div className="absolute inset-0 bg-linear-to-r from-black/85 via-black/50 to-transparent mix-blend-multiply" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-black/20" />
           </div>
         ) : (
           <div className="absolute inset-0 w-full h-full z-0 bg-[radial-gradient(circle_at_30%_30%,#1a365d,var(--ink))]">
-            <div className="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
+            <div className="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-size-[24px_24px]" />
           </div>
         )}
 
@@ -98,13 +100,13 @@ export default async function ProductPage({ params }: Props) {
       {/* Premium Content & Sidebar Layout */}
       <section className="shell grid gap-12 py-24 lg:grid-cols-[1fr_.72fr] lg:gap-16 lg:py-32">
         <Reveal className="flex flex-col justify-between items-start">
-          <div className="prose prose-neutral dark:prose-invert max-w-none text-[var(--ink)] leading-relaxed">
+          <div className="prose prose-neutral dark:prose-invert max-w-none text-(--ink) leading-relaxed">
             <RichText value={product.description} />
           </div>
 
           <Link
             href="/quote"
-            className="mt-10 inline-flex h-14 items-center gap-2 rounded-full bg-[var(--action)] px-8 text-sm font-bold text-white transition-all shadow-lg shadow-[var(--action)]/20 hover:-translate-y-0.5 hover:bg-[var(--action-hover)]">
+            className="mt-10 inline-flex h-14 items-center gap-2 rounded-full bg-(--action) px-8 text-sm font-bold text-white transition-all shadow-lg shadow-(--action)/20 hover:-translate-y-0.5 hover:bg-(--action-hover)">
             Request a quote
             <ArrowRight className="size-4" />
           </Link>
@@ -112,18 +114,25 @@ export default async function ProductPage({ params }: Props) {
 
         {product.coverageHighlights?.length ? (
           <Reveal delay={0.1}>
-            <aside className="rounded-3xl bg-[var(--surface-muted)] border border-[var(--border)] p-8 shadow-sm lg:sticky lg:top-24">
-              <h2 className="font-serif text-2xl font-bold tracking-tight text-[var(--ink)]">
-                Coverage highlights
-              </h2>
-              <div className="mt-4 h-1 w-12 rounded-full bg-[var(--action)]" />
+            <aside className="rounded-3xl bg-(--surface-muted) border border-(--border) p-8 shadow-sm lg:sticky lg:top-24">
+              <div className="flex items-center gap-2">
+                <DynamicIcon
+                  name={product.icon}
+                  custom="LuShieldCheck"
+                  className="size-5"
+                />
+                <h2 className="font-serif text-2xl font-bold tracking-tight text-(--ink)">
+                  Coverage highlights
+                </h2>
+              </div>
+              <div className="mt-4 h-1 w-12 rounded-full bg-(--action)" />
 
               <ul className="mt-8 space-y-5">
                 {product.coverageHighlights.map((highlight) => (
                   <li
                     key={highlight}
-                    className="flex items-start gap-3.5 text-sm leading-6 text-[var(--ink-muted)] font-medium">
-                    <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[var(--action)]/10 text-[var(--action)] mt-0.5">
+                    className="flex items-start gap-3.5 text-sm leading-6 text-(--ink-muted) font-medium">
+                    <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-(--action)/10 text-(--action) mt-0.5">
                       <Check className="size-3" strokeWidth={3} />
                     </span>
                     <span>{highlight}</span>
